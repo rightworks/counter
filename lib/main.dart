@@ -16,11 +16,16 @@ class CounterApp extends StatelessWidget {
       title: 'Counters',
       theme: ThemeData(
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.blueGrey,
           brightness: Brightness.dark,
         ),
       ),
+      themeMode: ThemeMode.system,
       home: const CounterPage(),
     );
   }
@@ -156,6 +161,7 @@ class _CounterPageState extends State<CounterPage> {
         content: TextField(
           controller: controller,
           autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(hintText: 'Label'),
           onSubmitted: (value) {
             if (value.trim().isNotEmpty) {
@@ -221,6 +227,7 @@ class _CounterPageState extends State<CounterPage> {
       },
       onDismissed: (_) => _removeCounter(counter),
       child: Card(
+        shadowColor: Colors.white70,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
