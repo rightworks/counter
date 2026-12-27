@@ -1,17 +1,32 @@
-# counter
+# Counters
 
-Counts various things
+Tap a tile to count, and see how long it has been since the last tap. A Flutter
+app for iPhone and iPad with groups, history, undo and Home Screen widgets.
 
-## Getting Started
+## Run and test
 
-This project is a starting point for a Flutter application.
+```bash
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter test
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Layout
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Path | What it holds |
+| --- | --- |
+| `lib/models.dart` | Counters and groups, and how they are saved |
+| `lib/store.dart` | Changes, undo, loading and saving |
+| `lib/home_page.dart`, `lib/counter_tile.dart` | The main screen |
+| `lib/history_page.dart`, `lib/reorder_page.dart` | Other screens |
+| `ios/CounterWidget/` | The Home Screen widgets (SwiftUI, iOS 17+) |
+| `store/` | App Store listing, privacy policy and screenshots |
+
+The app passes its counters to the widget through the app group
+`group.thexad.counter`. The widget's "time since" wording in
+`CounterWidget.swift` mirrors `lib/time_format.dart`: change both together.
+
+The privacy text appears in both `lib/about_page.dart` and
+`store/privacy-policy.md`.
