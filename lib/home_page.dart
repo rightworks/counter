@@ -38,12 +38,50 @@ class HomePage extends StatelessWidget {
     _offerUndo(context, 'Added 1 to ${counter.label}', undo);
   }
 
+  static const _resetItems = [
+    (value: 'reset', icon: Icons.restart_alt, label: 'Reset count'),
+    (
+      value: 'resetAll',
+      icon: Icons.delete_sweep_outlined,
+      label: 'Reset count and all time',
+    ),
+  ];
+
+  Future<void> _showResetMenu(BuildContext context, Counter counter) async {
+    HapticFeedback.selectionClick();
+    final action = await _menu(context, counter.label, _resetItems);
+    if (!context.mounted || action == null) return;
+    await _reset(context, counter, allTime: action == 'resetAll');
+  }
+
+  Future<void> _reset(
+    BuildContext context,
+    Counter counter, {
+    required bool allTime,
+  }) async {
+    // The all-time total takes much longer to build up, so ask first.
+    if (allTime) {
+      final yes = await confirm(
+        context,
+        title: 'Reset all time?',
+        message:
+            'The count and the all-time total of "${counter.label}" will be '
+            'set to zero. Its history is kept.',
+        action: 'Reset',
+      );
+      if (!yes || !context.mounted) return;
+    }
+    HapticFeedback.mediumImpact();
+    final undo = store.reset(counter, allTime: allTime);
+    _offerUndo(context, 'Reset ${counter.label}', undo);
+  }
+
   Future<void> _showCounterMenu(BuildContext context, Counter counter) async {
     HapticFeedback.selectionClick();
     final action = await _menu(context, counter.label, [
       (value: 'history', icon: Icons.history, label: 'History'),
       (value: 'edit', icon: Icons.edit_outlined, label: 'Edit'),
-      (value: 'reset', icon: Icons.restart_alt, label: 'Reset to zero'),
+      ..._resetItems,
       (value: 'delete', icon: Icons.delete_outline, label: 'Delete'),
     ]);
     if (!context.mounted) return;
@@ -58,9 +96,8 @@ class HomePage extends StatelessWidget {
       case 'edit':
         await showCounterDialog(context, store, counter: counter);
       case 'reset':
-        HapticFeedback.mediumImpact();
-        final undo = store.reset(counter);
-        _offerUndo(context, 'Reset ${counter.label}', undo);
+      case 'resetAll':
+        await _reset(context, counter, allTime: action == 'resetAll');
       case 'delete':
         final yes = await confirm(
           context,
@@ -286,6 +323,7 @@ class HomePage extends StatelessWidget {
           key: ValueKey(counter.id),
           counter: counter,
           onTap: () => _increment(context, counter),
+          onReset: () => _showResetMenu(context, counter),
           onMore: () => _showCounterMenu(context, counter),
         );
       },

@@ -249,13 +249,16 @@ class CounterStore extends ChangeNotifier {
     };
   }
 
-  /// Sets the count to zero. History and the all-time total are kept.
-  Undo reset(Counter counter) {
+  /// Sets the count to zero, and the all-time total too if [allTime] is set.
+  /// History is kept either way.
+  Undo reset(Counter counter, {bool allTime = false}) {
     final count = counter.count;
+    final total = allTime ? counter.allTimeCount : 0;
     final last = counter.lastPressed;
     counter
       ..count = 0
       ..lastPressed = null;
+    if (allTime) counter.allTimeCount = 0;
     _changed();
 
     var undone = false;
@@ -265,6 +268,7 @@ class CounterStore extends ChangeNotifier {
       // Keep any presses made since the reset.
       counter
         ..count += count
+        ..allTimeCount += total
         ..lastPressed ??= last;
       _changed();
     };

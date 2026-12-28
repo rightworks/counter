@@ -122,6 +122,22 @@ void main() {
     expect(c.lastPressed, now);
   });
 
+  test('all time can be reset too, and brought back', () async {
+    final store = await open();
+    final c = store.addCounter('A');
+    store.increment(c);
+    store.increment(c);
+    final undo = store.reset(c, allTime: true);
+    expect(c.count, 0);
+    expect(c.allTimeCount, 0);
+    expect(c.history, hasLength(2));
+
+    store.increment(c); // A tap before Undo is kept.
+    undo();
+    expect(c.count, 3);
+    expect(c.allTimeCount, 3);
+  });
+
   test('deleting a counter or group can be undone', () async {
     final store = await open();
     final group = store.addGroup('G');
