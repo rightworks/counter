@@ -11,11 +11,13 @@ class CounterTile extends StatefulWidget {
     super.key,
     required this.counter,
     required this.onTap,
+    required this.onReset,
     required this.onMore,
   });
 
   final Counter counter;
   final VoidCallback onTap;
+  final VoidCallback onReset;
   final VoidCallback onMore;
 
   /// Tile height, growing with the user's text size.
@@ -92,12 +94,21 @@ class _CounterTileState extends State<CounterTile> {
                           ),
                         ),
                       ),
-                      TimeSinceText(counter.lastPressed, style: small),
-                      Text(
-                        'All time ${counter.allTimeCount}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: small,
+                      // Room for the reset button.
+                      Padding(
+                        padding: const EdgeInsets.only(right: 30),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TimeSinceText(counter.lastPressed, style: small),
+                            Text(
+                              'All time ${counter.allTimeCount}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: small,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -111,6 +122,15 @@ class _CounterTileState extends State<CounterTile> {
                 tooltip: 'Options for ${counter.label}',
                 icon: Icon(Icons.more_horiz, color: foreground),
                 onPressed: widget.onMore,
+              ),
+            ),
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: IconButton(
+                tooltip: 'Reset ${counter.label}',
+                icon: Icon(Icons.restart_alt, color: foreground),
+                onPressed: widget.onReset,
               ),
             ),
           ],

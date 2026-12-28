@@ -61,7 +61,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Options for Coffee'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Reset to zero'));
+    await tester.tap(find.text('Reset count'));
     await tester.pumpAndSettle();
     expect(store.counters.single.count, 0);
 
@@ -72,6 +72,35 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(store.counters, isEmpty);
+  });
+
+  testWidgets('reset buttons on the tile', (tester) async {
+    final store = await start(tester);
+    final coffee = store.addCounter('Coffee');
+    store.increment(coffee);
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Reset Coffee'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset count'));
+    await tester.pumpAndSettle();
+    expect((coffee.count, coffee.allTimeCount), (0, 1));
+
+    await tester.tap(find.byTooltip('Reset Coffee'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset count and all time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(coffee.allTimeCount, 1);
+
+    await tester.tap(find.byTooltip('Reset Coffee'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset count and all time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Reset'));
+    await tester.pumpAndSettle();
+    expect((coffee.count, coffee.allTimeCount), (0, 0));
   });
 
   testWidgets('history, edit and reorder screens open', (tester) async {

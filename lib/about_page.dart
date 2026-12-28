@@ -29,8 +29,9 @@ class AboutPage extends StatelessWidget {
           Text('How it works', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(
-            'Tap a tile to add one. Hold it, or tap its menu, to see its '
-            'history, edit, reset or delete it.\n\n'
+            'Tap a tile to add one. Use the round arrow to reset its count, '
+            'or its all-time total too. Hold it, or tap its menu, to see its '
+            'history, edit or delete it.\n\n'
             'To add the widget, hold your Home Screen, choose Edit, then Add '
             'Widget, and search for Counter.',
           ),
