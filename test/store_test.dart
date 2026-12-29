@@ -180,9 +180,9 @@ void main() {
 
   test('time since is worded for people', () {
     String ago(Duration d) => timeSince(now.subtract(d), now: now);
-    expect(timeSince(null), 'Never');
-    expect(ago(const Duration(seconds: 30)), 'Just now');
-    expect(ago(const Duration(minutes: -5)), 'Just now');
+    expect(timeSince(null), '');
+    expect(ago(const Duration(seconds: 30)), '<1 min ago');
+    expect(ago(const Duration(minutes: -5)), '<1 min ago');
     expect(ago(const Duration(minutes: 5)), '5 min ago');
     expect(ago(const Duration(hours: 3)), '3 h ago');
     expect(ago(const Duration(hours: 2, minutes: 15)), '2 h 15 min ago');

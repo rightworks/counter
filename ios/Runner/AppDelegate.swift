@@ -29,9 +29,7 @@ import WidgetKit
         return
       }
       UserDefaults(suiteName: "group.thexad.counter")?.set(json, forKey: "counters")
-      if #available(iOS 14.0, *) {
-        WidgetCenter.shared.reloadAllTimelines()
-      }
+      WidgetCenter.shared.reloadAllTimelines()
       result(nil)
     }
   }

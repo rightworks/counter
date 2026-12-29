@@ -364,6 +364,7 @@ class HomePage extends StatelessWidget {
                     TimeSinceText(
                       last,
                       prefix: 'Total $total  •  Last: ',
+                      fallback: 'Total $total',
                       style: muted,
                       maxLines: 2,
                     ),

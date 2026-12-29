@@ -34,10 +34,10 @@ struct SavedCounter: Codable, Identifiable {
 
   /// The same wording as the app (lib/time_format.dart).
   func timeSince(at now: Date) -> String {
-    guard let lastPressed else { return "Never" }
+    guard let lastPressed else { return "" }
     let seconds = now.timeIntervalSince1970 - Double(lastPressed) / 1000
     let minutes = Int(seconds / 60)
-    if minutes < 1 { return "Just now" }
+    if minutes < 1 { return "<1 min ago" }
     if minutes < 60 { return "\(minutes) min ago" }
     let hours = minutes / 60
     if hours < 24 {
@@ -186,7 +186,8 @@ private struct CounterFace: View {
         .monospacedDigit()
         .minimumScaleFactor(0.4)
         .lineLimit(1)
-      Text(counter.timeSince(at: date))
+      // A space keeps the line, so the count does not move on the first tap.
+      Text(counter.lastPressed == nil ? " " : counter.timeSince(at: date))
         .font(compact ? .caption2 : .caption)
         .lineLimit(1)
         .minimumScaleFactor(0.7)

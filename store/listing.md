@@ -49,12 +49,15 @@ Primary: Utilities. Secondary: Productivity.
 
 ## Screenshots (in `screenshots/`)
 
-- iPhone 6.9": `iphone-69-1-home.png`, `iphone-69-2-history.png`,
-  `iphone-69-3-dark.png`
+- iPhone 6.3" (1206 × 2622): `iphone-63-1-home.png`,
+  `iphone-63-2-history.png`, `iphone-63-3-dark.png`. Take these on an
+  iPhone 17 Pro simulator.
 - iPad 13": `ipad-13-1-home.png`
 
-Retake them with `python3 store/seed_screenshots.py <simulator-udid>`. A widget
-screenshot would be worth adding by hand.
+Retake them with `python3 store/seed_screenshots.py <simulator-udid>`. App Store
+Connect does not accept transparency, so remove the alpha channel from
+simulator screenshots before uploading. A widget screenshot would be worth
+adding by hand.
 
 ## App Privacy answers
 
