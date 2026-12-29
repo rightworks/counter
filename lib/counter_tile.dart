@@ -51,9 +51,12 @@ class _CounterTileState extends State<CounterTile> {
           children: [
             Semantics(
               button: true,
-              label:
-                  '${counter.label}, ${counter.count}, '
+              label: [
+                counter.label,
+                '${counter.count}',
+                if (counter.lastPressed != null)
                   'last ${timeSince(counter.lastPressed)}',
+              ].join(', '),
               onTapHint: 'add one',
               excludeSemantics: true,
               onTap: widget.onTap,

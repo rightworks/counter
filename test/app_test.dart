@@ -1,5 +1,6 @@
 import 'package:counter/main.dart';
 import 'package:counter/store.dart';
+import 'package:counter/time_since_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,15 +32,28 @@ void main() {
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
 
+    final line = find.byType(TimeSinceText);
+    expect(find.textContaining('ago'), findsNothing);
+    final blankHeight = tester.getSize(line).height;
+
     await tester.tap(find.text('Coffee'));
     await tester.pumpAndSettle();
     expect(store.counters.single.count, 1);
-    expect(find.text('Just now'), findsOneWidget);
+    expect(find.text('<1 min ago'), findsOneWidget);
+    // The blank line was already taking up the same room.
+    expect(tester.getSize(line).height, blankHeight);
 
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(store.counters.single.count, 0);
-    expect(find.text('Never'), findsOneWidget);
+    expect(find.textContaining('ago'), findsNothing);
+  });
+
+  testWidgets('a group with no taps shows only its total', (tester) async {
+    final store = await start(tester);
+    store.addGroup('Health');
+    await tester.pump();
+    expect(find.text('Total 0'), findsOneWidget);
   });
 
   testWidgets('the undo message goes away by itself', (tester) async {

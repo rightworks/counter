@@ -1,11 +1,12 @@
 /// Friendly "how long since" wording.
 library;
 
+/// Empty if there has been no tap: the count of zero says enough.
 String timeSince(DateTime? then, {DateTime? now}) {
-  if (then == null) return 'Never';
+  if (then == null) return '';
   final diff = (now ?? DateTime.now()).difference(then);
   // Also covers a clock that has been set back.
-  if (diff.inMinutes < 1) return 'Just now';
+  if (diff.inMinutes < 1) return '<1 min ago';
   if (diff.inMinutes < 60) return '${diff.inMinutes} min ago';
   if (diff.inHours < 24) {
     final minutes = diff.inMinutes % 60;
