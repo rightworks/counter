@@ -59,6 +59,13 @@ Connect does not accept transparency, so remove the alpha channel from
 simulator screenshots before uploading. A widget screenshot would be worth
 adding by hand.
 
+## App preview video
+
+`video/app-preview.mp4` (886 × 1920, about 25 s) goes in the iPhone medium
+display slot. Remake it with `python3 store/video/make.py <simulator-udid>` on
+an iPhone 17 Pro. The tour and its captions are in `video/demo.dart`. It shows
+only the app itself, as Apple asks, so the widget is mentioned but not shown.
+
 ## App Privacy answers
 
 "Data Not Collected". No tracking.
@@ -72,8 +79,8 @@ widget, add "Counter" from the Home Screen widget gallery (iOS 17 or later).
 
 - [ ] Choose a name; then update `CFBundleDisplayName` in
       `ios/Runner/Info.plist` and `ios/CounterWidget/Info.plist`
-- [ ] Add a contact address to `privacy-policy.md`
-- [ ] Put the privacy policy and a support page online (both need a URL)
+- [ ] Upload the `site/` folder to Cloudflare; the support URL is its address
+      and the privacy policy URL is that address plus `/privacy/`
 - [ ] Check you have a paid Apple Developer Program membership
 - [ ] Check the current minimum Xcode version:
       https://developer.apple.com/support/upcoming-requirements/

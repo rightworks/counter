@@ -48,3 +48,6 @@ app.*.map.json
 /web/
 /.metadata
 /pubspec.lock
+
+# The App Store preview video; remake it with store/video/make.py.
+store/video/*.mp4

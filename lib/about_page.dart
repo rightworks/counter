@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Keep in step with store/privacy-policy.md.
+/// Keep in step with store/site/privacy/index.html.
 const String privacyText =
     'Counters does not collect, send or share any information.\n\n'
     'Your counters, groups and history are stored only on your device, and '

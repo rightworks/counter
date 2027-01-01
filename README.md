@@ -29,4 +29,4 @@ The app passes its counters to the widget through the app group
 `CounterWidget.swift` mirrors `lib/time_format.dart`: change both together.
 
 The privacy text appears in both `lib/about_page.dart` and
-`store/privacy-policy.md`.
+`store/site/privacy/index.html`.
